@@ -31,6 +31,10 @@ public class UserEntity {
 
     String lastName;
 
+    String profileImageUrl;
+
+    String profileImagePublicId;
+
     String email;
 
     String password;
