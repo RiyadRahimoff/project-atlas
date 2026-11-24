@@ -10,6 +10,7 @@ public class UserMapper {
         return new UserResponse(
                 user.getFirstName(),
                 user.getLastName(),
+                user.getProfileImageUrl(),
                 user.getRole(),
                 user.getStatus(),
                 user.getEmail()

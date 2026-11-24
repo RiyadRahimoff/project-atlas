@@ -8,8 +8,11 @@ import com.bookflow.user.dto.response.UserResponse;
 import com.bookflow.user.service.concrete.UserServiceHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RequiredArgsConstructor
 @RestController
@@ -47,6 +50,26 @@ public class UserController {
     public String deleteUser(@AuthenticationPrincipal UserPrincipal principal
             , @RequestBody DeleteAccountPasswordConfirmRequest pass) {
         return userServiceHandler.deleteUser(principal.user().getId(), pass);
+    }
+
+    @PostMapping(
+            value = "/profile-image",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public ResponseEntity<String> uploadProfileImage(
+            @RequestParam("file") MultipartFile file) {
+
+        return ResponseEntity.ok(
+                userServiceHandler.uploadProfileImage(file)
+        );
+    }
+
+    @DeleteMapping("/profile-image")
+    public ResponseEntity<Void> deleteProfileImage() {
+
+       userServiceHandler.deleteProfileImage();
+
+        return ResponseEntity.noContent().build();
     }
 
 }

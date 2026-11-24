@@ -4,6 +4,7 @@ import com.bookflow.auth.dto.request.DeleteAccountPasswordConfirmRequest;
 import com.bookflow.user.dto.request.ChangePasswordRequest;
 import com.bookflow.user.dto.request.UpdateUserRequest;
 import com.bookflow.user.dto.response.UserResponse;
+import org.springframework.web.multipart.MultipartFile;
 
 public interface UserService {
     UserResponse getUserById(Long id);
@@ -11,6 +12,10 @@ public interface UserService {
     UserResponse getUserByEmail(String email);
 
     UserResponse updateUser(Long id, UpdateUserRequest updateUser);
+
+    String uploadProfileImage(MultipartFile file);
+
+    void deleteProfileImage();
 
     UserResponse deactivateUser(Long id);
 
