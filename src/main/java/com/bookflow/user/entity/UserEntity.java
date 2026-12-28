@@ -1,5 +1,7 @@
 package com.bookflow.user.entity;
 
+import com.bookflow.user.converter.PhonePrefixConverter;
+import com.bookflow.user.enums.PhonePrefix;
 import com.bookflow.user.enums.StatusEnum;
 import com.bookflow.user.enums.UserEnum;
 import jakarta.persistence.*;
@@ -38,6 +40,11 @@ public class UserEntity {
     String email;
 
     String password;
+
+    String phoneNumber;
+
+    @Convert(converter = PhonePrefixConverter.class)
+    PhonePrefix phonePrefix;
 
     @Enumerated(STRING)
     UserEnum role;

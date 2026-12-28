@@ -11,6 +11,8 @@ public class UserMapper {
                 user.getFirstName(),
                 user.getLastName(),
                 user.getProfileImageUrl(),
+                user.getPhonePrefix(),
+                user.getPhoneNumber(),
                 user.getRole(),
                 user.getStatus(),
                 user.getEmail()

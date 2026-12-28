@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20261020
+      author: Riyad Rahimov
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: phone_prefix
+                  type: VARCHAR(20)
+              - column:
+                  name: phone_number
+                  type: VARCHAR(7)

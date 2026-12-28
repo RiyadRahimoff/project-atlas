@@ -3,9 +3,11 @@ package com.bookflow.user.controller;
 import com.bookflow.auth.dto.request.DeleteAccountPasswordConfirmRequest;
 import com.bookflow.auth.security.UserPrincipal;
 import com.bookflow.user.dto.request.ChangePasswordRequest;
+import com.bookflow.user.dto.request.UpdateUserPhoneNumberRequest;
 import com.bookflow.user.dto.request.UpdateUserRequest;
 import com.bookflow.user.dto.response.UserResponse;
 import com.bookflow.user.service.concrete.UserServiceHandler;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -37,6 +39,11 @@ public class UserController {
     @ResponseStatus(HttpStatus.OK)
     public UserResponse updateUser(@AuthenticationPrincipal UserPrincipal principal, @RequestBody UpdateUserRequest updateUser) {
         return userServiceHandler.updateUser(principal.user().getId(), updateUser);
+    }
+
+    @PatchMapping("/me/update/phone")
+    public UserResponse updateUserPhoneNumber(@AuthenticationPrincipal UserPrincipal userPrincipal, @Valid @RequestBody UpdateUserPhoneNumberRequest updatePhone){
+        return userServiceHandler.updateUserPhoneNumber(userPrincipal.user().getId(),updatePhone);
     }
 
     @PatchMapping("/me/deactivate")

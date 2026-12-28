@@ -10,9 +10,11 @@ import com.bookflow.storage.dto.UploadResponse;
 import com.bookflow.storage.service.abstraction.CloudinaryService;
 import com.bookflow.storage.service.concrete.CloudinaryServiceHandler;
 import com.bookflow.user.dto.request.ChangePasswordRequest;
+import com.bookflow.user.dto.request.UpdateUserPhoneNumberRequest;
 import com.bookflow.user.dto.request.UpdateUserRequest;
 import com.bookflow.user.dto.response.UserResponse;
 import com.bookflow.user.entity.UserEntity;
+import com.bookflow.user.enums.PhonePrefix;
 import com.bookflow.user.enums.StatusEnum;
 import com.bookflow.user.enums.UserEnum;
 import com.bookflow.user.mapper.UserMapper;
@@ -20,7 +22,6 @@ import com.bookflow.user.repository.UserRepository;
 import com.bookflow.user.service.abstraction.UserService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.java.Log;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -76,6 +77,22 @@ public class UserServiceHandler implements UserService {
         UserEntity savedUser = userRepository.save(user);
         return userMapper.toResponse(savedUser);
 
+    }
+
+    @Override
+    public UserResponse updateUserPhoneNumber(Long id, UpdateUserPhoneNumberRequest updateUserPhoneNumberRequest) {
+        UserEntity user = userRepository.findById(id).orElseThrow(()-> new UserNotFoundException("User not found!"));
+
+        if (user.getStatus() == StatusEnum.PENDING || (user.getStatus() == StatusEnum.BLOCKED)) {
+            throw new UserStatusPendingException("User status is PENDING or BLOCKED and profile cannot update");
+        }
+
+        PhonePrefix.valueOf(
+                "PREFIX_" + updateUserPhoneNumberRequest.getPhonePrefix()
+        );
+        user.setPhoneNumber(updateUserPhoneNumberRequest.getPhoneNumber());
+        UserEntity saved = userRepository.save(user);
+        return userMapper.toResponse(saved);
     }
 
     @Override
