@@ -11,6 +11,8 @@ public class AdminMapper {
                 user.getId(),
                 user.getFirstName(),
                 user.getLastName(),
+                user.getPhoneNumber(),
+                user.getPhonePrefix(),
                 user.getEmail(),
                 user.getRole(),
                 user.getStatus(),
